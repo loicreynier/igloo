@@ -96,11 +96,17 @@ return {
     opts = function()
       local tree_comment = require("tree-comment")
       local keywords_folke, colors = tree_comment.folkify_keywords(tree_comment.get_keywords())
-      -- keywords_folke.CAUTION.icon =  "☢" -- Custom group icons
       local opts = {
         keywords = keywords_folke,
         colors = colors,
-        highlight = { keyword = "empty", after = "" }, -- Make it use `tree-comment` highlighting
+        -- Pattern for matching KEYWORD(<scope>)
+        search = { pattern = [[\b(KEYWORDS)(\([^\)]*\))?:]] },
+        highlight = {
+          pattern = [[.*<((KEYWORDS)%(\(.{-1,}\))?):]],
+          -- Make it use `tree-comment` highlighting
+          keyword = "empty",
+          after = "",
+        },
       }
       return opts
     end,
