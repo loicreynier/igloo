@@ -63,7 +63,7 @@
         tinymist
         typstyle
         # Spelling
-        ltex-ls
+        ltex-ls-plus
         typos-lsp
         # Misc
         checkmake
