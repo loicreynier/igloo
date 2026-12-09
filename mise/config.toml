@@ -52,7 +52,3 @@ else
   prek run ${usage_all:+--all-files}
 fi
 '''
-
-[tasks.git-submodules-update]
-description = "Update Git submodules"
-run = "git submodule update --init --recursive"

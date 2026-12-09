@@ -1,18 +1,31 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[settings]
+# Install with Mise's native `cargo-bininstall` to avoid compilation from source.
+# This allows to override (`cargo.bininstall = false`) and compile from source on
+# systems not compatible with the downloaded binary (GLIBC issues, etc).
+# If `tool` doesn't uses Cargo as default backend, it can be forced with an alias:
+# tool = "cargo:tool"
+cargo.binstall = true
+cargo.binstall_native = true
+
+[tool_alias]
+cargo-cache = "cargo:cargo-cache"
+
 [tools]
-"cargo:bat" = "latest"
-"cargo:cargo-cache" = "latest"
-"cargo:difftastic" = "latest"
-"cargo:eza" = "latest"
-"cargo:fd-find" = "latest"
-"cargo:hyperfine" = "latest"
-"cargo:starship" = "latest"
-"cargo:zoxide" = "latest"
+bat = "latest"
+cargo-cache = "latest"
 direnv = "latest"
+difftastic = "latest"
+eza = "latest"
+fd = "latest"
 fzf = "latest"
 gum = "latest"
 neovim = "latest"
 node = "latest"
 rg = "latest"
 sd = "latest"
+starship = "latest"
 usage = "latest"
 uv = "latest"
+zoxide = "latest"

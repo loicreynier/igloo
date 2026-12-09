@@ -1,33 +1,50 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
 [settings]
 minimum_release_age_excludes = ["opencode"]
 
-[tools]
-neovim = "nightly"
-opencode = "latest"
+[tool_alias]
+badness = "aqua:jolars/badness"
+deadnix = "cargo:deadnix"
+ffmt = "pipx:ffmt"
+fortls = "pipx:fortls"
+fortitude = "pipx:fortitude-lint"
+jsonlsp = "npm:vscode-langservers-extracted"
+neocmakelsp = "cargo:neocmakelsp"
+statix = "cargo:https://tangled.org/oppi.li/statix"
+typos-lsp = "cargo:https://github.com/tekumara/typos-lsp"
 
+[tools]
+neovim = "latest"
+opencode = "latest"
+hyperfine = "latest"
+
+# -- Editor tooling
 # Lua/Neovim
 lua-language-server = "latest"
-"cargo:stylua" = "latest"
-"cargo:tree-sitter-cli" = "latest"
+stylua = "latest"
+tree-sitter = "latest"
 # Shell
 shellcheck = "latest"
+# Nix
+deadnix = "latest"
+statix = "latest"
 # Python
 ruff = "latest"
 ty = "latest"
 # Fortran
-"pipx:fortls" = { version = "latest", uvx = "true" }
-"pipx:fprettify" = { version = "latest", uvx = "true" }
-"pipx:fortitude-lint" = { version = "latest", uvx = "true" }
-"cargo:ffmt" = "latest"
+ffmt = "latest"
+fortls = { version = "latest", uvx = "true" }
+fortitude = { version = "latest", uvx = "true" }
 # LaTeX
 # tinytex = "latest"
-"aqua:jolars/badness" = "latest"
+badness = "latest"
 # Typst
 typst = "latest"
 tinymist = "latest"
 typstyle = "latest"
 # Misc
+jsonlsp = "latest"
+neocmakelsp = "latest"
 taplo = "latest"
-"cargo:https://github.com/tekumara/typos-lsp" = "latest"
-"cargo:neocmakelsp" = "latest"
-"npm:vscode-langservers-extracted" = "latest"
+typos-lsp = "latest"
