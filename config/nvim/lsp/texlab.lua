@@ -75,6 +75,7 @@ return {
       },
       latexFormatter = "tex-fmt",
       bibtexFormatter = "tex-fmt",
+      formatterLineLength = 0, -- Disable to use `tex-fmt` configuration file, requires nightly build (12/2026)
       chktex = {
         onOpenAndSave = false,
         onEdit = false,
@@ -82,6 +83,7 @@ return {
       diagnosticDelay = 300,
     },
   },
+  on_init = function() vim.deprecate("texlab", "badness", "0.1", "Igloo", false) end,
   on_attach = function(client, bufnr)
     for _, cmd in ipairs({
       { name = "LspTexlabBuild", fn = buf_build, desc = "Build the current buffer" },

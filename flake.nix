@@ -41,7 +41,7 @@
     };
     git-hooks = {
       # url = "github:cachix/git-hooks.nix";
-      url = "github:loicreynier/git-hooks.nix/feat/prek_pass_filenames";
+      url = "github:loicreynier/git-hooks.nix/dev";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-alien = {

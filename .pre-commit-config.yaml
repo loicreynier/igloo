@@ -12,38 +12,8 @@ repos:
       - id: check-symlinks
         name: "Check  >> Symlinks (check-symlinks)"
         priority: 10
-      - id: check-toml
-        name: "Check  >> TOML files (check-toml)"
-        priority: 10
       - id: check-yaml
         name: "Check  >> YAML files (check-yaml)"
-        priority: 10
-  - repo: local
-    hooks:
-      - id: typos
-        name: "Check  >> Typos (typos)"
-        entry: typos
-        types:
-          - text
-        language: system
-        priority: 10
-  - repo: local
-    hooks:
-      - id: editorconfig-checker
-        name: "Check  >> EditorConfig compliance (editorconfig-checker)"
-        entry: editorconfig-checker
-        types:
-          - text
-        language: system
-        priority: 10
-  - repo: local
-    hooks:
-      - id: shellcheck-system
-        name: "Lint   >> Shell files (shellcheck-system)"
-        entry: shellcheck
-        types:
-          - shell
-        language: system
         priority: 10
   - repo: local
     hooks:
@@ -54,8 +24,6 @@ repos:
           - shell
         language: system
         priority: 0
-  - repo: local
-    hooks:
       - id: ruff-format
         name: "Format >> Python files (ruff-format)"
         entry: ruff format --force-exclude
@@ -63,6 +31,41 @@ repos:
           - python
         language: system
         priority: 0
+      - id: stylua
+        name: "Format >> Lua files (stylua)"
+        entry: stylua
+        types:
+          - lua
+        language: system
+        priority: 0
+      - id: tombi-format
+        name: "Format >> TOML files (tombi-format)"
+        entry: "tombi format"
+        types:
+          - toml
+        language: system
+        priority: 0
+      - id: typos
+        name: "Check  >> Typos (typos)"
+        entry: typos
+        types:
+          - text
+        language: system
+        priority: 10
+      - id: editorconfig-checker
+        name: "Check  >> EditorConfig compliance (editorconfig-checker)"
+        entry: editorconfig-checker
+        types:
+          - text
+        language: system
+        priority: 10
+      - id: shellcheck-system
+        name: "Lint   >> Shell files (shellcheck-system)"
+        entry: shellcheck
+        types:
+          - shell
+        language: system
+        priority: 10
       - id: ruff-check
         entry: ruff check --force-exclude
         args: [--fix]
@@ -71,26 +74,13 @@ repos:
         language: system
         name: "Lint   >> Python files (ruff-check)"
         priority: 10
-  - repo: local
-    hooks:
-      - id: stylua
-        name: "Format >> Lua files (stylua)"
-        entry: stylua
-        types:
-          - lua
-        language: system
-        priority: 0
-  - repo: local
-    hooks:
-      - id: taplo-format
-        name: "Format >> TOML files (taplo)"
-        entry: "taplo format"
+      - id: tombi-lint
+        name: "Lint   >> TOML files (tombi-lint)"
+        entry: "tombi lint"
         types:
           - toml
         language: system
-        priority: 0
-  - repo: local
-    hooks:
+        priority: 10
       - id: render-scripts
         name: "Render >> Script files from templates (render-scripts)"
         entry: scripts/templates/render.py

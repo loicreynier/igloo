@@ -64,16 +64,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793893438,
-        "narHash": "sha256-aD7p+op88UEAn4HQ/s1kP8qIXbZhUCk8Ufl/TaORYKU=",
+        "lastModified": 1797497393,
+        "narHash": "sha256-S8vWQJQFsRjnPRPE35I8OxyXICThDNlNRD4IIirAMA4=",
         "owner": "loicreynier",
         "repo": "git-hooks.nix",
-        "rev": "9ea94fcbad9ebf9d0df3303c4dafe35910e29b6f",
+        "rev": "18aa3b469715018f9a286a2f4400fb5cb01e9a55",
         "type": "github"
       },
       "original": {
         "owner": "loicreynier",
-        "ref": "feat/prek_pass_filenames",
+        "ref": "dev",
         "repo": "git-hooks.nix",
         "type": "github"
       }

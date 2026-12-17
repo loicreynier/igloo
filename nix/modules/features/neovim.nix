@@ -68,7 +68,7 @@
         # Misc
         checkmake
         neocmakelsp
-        taplo
+        tombi
         yamllint
         vscode-langservers-extracted # Provides `jsonls`
         # -- Misc tooling

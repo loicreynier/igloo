@@ -46,5 +46,5 @@ typstyle = "latest"
 # Misc
 jsonlsp = "latest"
 neocmakelsp = "latest"
-taplo = "latest"
+tombi = "latest"
 typos-lsp = "latest"

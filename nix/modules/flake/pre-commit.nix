@@ -38,7 +38,7 @@
           };
           ruff-format = mkHook "Format >> Python files (ruff-format)" { priority = 0; };
           stylua = mkHook "Format >> Lua files (stylua)" { priority = 0; };
-          taplo = mkHook "Format >> TOML Files (taplo)" { priority = 0; };
+          tombi-format = mkHook "Format >> TOML Files (tombi-format)" { priority = 0; };
           end-of-file-fixer = mkHook "Format >> End of line fixer (end-of-file-fixer)" { priority = 1; };
           check-symlinks = mkHook "Check  >> Symlinks (check-symlinks)" { priority = 10; };
           check-added-large-files = mkHook "Check  >> Added large files (check-added-large-files)" {
@@ -54,6 +54,7 @@
           statix = mkHook "Lint   >> Nix files (statix)" { priority = 10; };
           ruff = mkHook "Lint   >> Python files (ruff-check)" { priority = 10; };
           shellcheck = mkHook "Lint   >> Shell files (shellcheck-system)" { priority = 10; };
+          tombi-lint = mkHook "Lint   >> TOML Files (tombi-lint)" { priority = 10; };
           render-scripts = mkHook "Render >> Script files from templates (render-scripts)" {
             entry = "scripts/templates/render.py";
             language = "script";
