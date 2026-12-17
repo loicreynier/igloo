@@ -41,7 +41,7 @@
       },
     },
     "vllm": {
-      "name": "Local vLLM",
+      "name": "vLLM (local)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "http://127.0.0.1:8000/v1",
@@ -64,7 +64,19 @@
           }
         }
       }
-    }
+    },
+    "magnitude": {
+      "name": "Magnitude (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:10100/inference/v1",
+      },
+      "models": {
+        "Qwen3.8 Flash Next (Q2_0)": {
+          "name": "Qwen3.8 Flash Next (Q2_0)",
+        },
+      },
+    },
   },
   "compaction": {
     "auto": true,
