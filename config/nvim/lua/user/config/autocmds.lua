@@ -10,6 +10,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     local dir = vim.fn.expand("<afile>:p:h")
     if vim.fn.isdirectory(dir) == 1 then return end
 
+    -- FIXME: `vim.ui.select` (Snacks version at least) is async
     vim.ui.select({ "Yes", "No" }, {
       prompt = string.format("Directory '%s' doesn't exist. Create it?", dir),
       format_item = function(item) return item end,
