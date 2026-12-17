@@ -28,9 +28,10 @@ else
   hash_cmd=""
 fi
 
+# NOTE: Checksum commands appends "  -" at the end
 hash256() {
   if [ -n "$hash_cmd" ]; then
-    $hash_cmd | awk '{print $1}'
+    $hash_cmd
   else
     return 1
   fi
@@ -69,92 +70,142 @@ path_remove() {
 # or `hostnamectl`, or the hashed hostname if recognized.
 # Once the system if recognized, a list of options `SYSTEM_OPTIONS` is set up.
 
-if [ -z "$SYSTEM" ]; then
-  SYSTEM="unknown"
+export GUM_CHOOSE_HEADER_FOREGROUND=2
+export GUM_CHOOSE_CURSOR_FOREGROUND=6
+export GUM_CHOOSE_SELECTED_FOREGROUND=6
 
-  if [ -n "$hash_cmd" ]; then
-    system_id=""
+prompt_system() {
+  [ -n "$PS1" ] || return 1
+  [ -t 0 ] && [ -t 2 ] || return 1
 
-    # First try to determine system from `/etc/machine-id`
-    if [ -r /etc/machine-id ]; then
-      if system_id=$(cat /etc/machine-id | hash256); then
-        :
-      else
-        system_id=""
-      fi
-    # ... then try from `hostnamectl`'s machine ID (slower)
-    elif command_exists "hostnamectl"; then
-      if system_id=$(cat /etc/machine-id | hash256); then
-        :
-      else
-        system_id=""
-      fi
-    else
-      log "System not recognized from hardware:" \
-        "'/etc/machine-id' or 'hostnamectl' not found"
-    fi
+  system=""
 
-    case "$system_id" in
-    "6b1a62a469cfe86e197f5a04746504696971733f8ad47978a04dcbf26cad1cd2")
-      SYSTEM="workstation_ONERA"
-      ;;
-    esac
-
-    if [ "$SYSTEM" = "unknown" ]; then
-      log "System not recognized from hardware"
-    else
-      log "System recognized from hardware as: '$SYSTEM'"
-    fi
-
-    unset system_id
+  if command_exists "gum"; then
+    system=$(gum choose \
+      --no-show-help \
+      --height 5 \
+      --timeout=10s \
+      --header "Select the system type (Esc to keep 'unknown'):" \
+      "laptop" "workstation" "server" "HPCC" "Keep unknown") || return 1
+  else
+    {
+      printf 'Select the system type:\n'
+      printf " 1) laptop\n"
+      printf " 2) workstation\n"
+      printf " 3) server\n"
+      printf " 4) HPCC\n"
+      printf ' *) Keep "unknown"\n'
+      printf "Choice: "
+    } >&2
+    read -r system || return 1
   fi
 
-  # Automatically determine system based on hostname if not recognized before
-  if [ "$SYSTEM" = "unknown" ]; then
-    hostname_sha=$(printf "%s" "$HOSTNAME" | hash256)
+  case "$system" in
+  1 | laptop) printf '%s' "laptop" ;;
+  2 | workstation) printf '%s' "workstation" ;;
+  3 | server) printf '%s' "server" ;;
+  4 | HPCC | hpcc) printf '%s' "HPCC" ;;
+  esac
+}
 
-    case "$hostname_sha" in
-    "120d48ac77121271bd444cf4c93769ba6d6f36b3c6228c61949c5a25a40f1b5a")
-      SYSTEM="workstation_ONERA"
-      ;;
-    *)
-      case "$HOSTNAME" in
-      latios)
-        SYSTEM="laptop_Latios"
-        ;;
-      ldmpe*)
-        SYSTEM="workstation_ONERA"
-        ;;
-      olympe*)
-        SYSTEM="HPCC_Olympe"
-        ;;
-      turpan*)
-        SYSTEM="HPCC_Turpan"
-        ;;
-      topaze*)
-        SYSTEM="HPCC_Topaze"
-        ;;
-      hpc-vesta*)
-        SYSTEM="HPCC_Vesta"
-        ;;
-      *)
-        SYSTEM="unknown"
+_igloo_shell_set_system() {
+
+  if [ -z "$SYSTEM" ]; then
+    SYSTEM="unknown"
+
+    if [ -n "$hash_cmd" ]; then
+      system_id=""
+
+      # First try to determine system from `/etc/machine-id`
+      if [ -r /etc/machine-id ]; then
+        if system_id=$(cat /etc/machine-id | hash256); then
+          :
+        else
+          system_id=""
+        fi
+      # ... then try from `hostnamectl`'s machine ID (slower)
+      elif command_exists "hostnamectl"; then
+        if system_id=$(cat /etc/machine-id | hash256); then
+          :
+        else
+          system_id=""
+        fi
+      else
+        log "System not recognized from hardware:" \
+          "'/etc/machine-id' or 'hostnamectl' not found"
+      fi
+
+      case "$system_id" in
+      "455d434d39227f7ac4ca05d7c400bb27ab60df271651958d001c632c498ccb99  -")
+        SYSTEM="workstation_I2M"
         ;;
       esac
-      ;;
-    esac
 
-    if [ "$SYSTEM" = "unknown" ]; then
-      log "System not recognized from hostname"
-    else
-      log "System recognized from hostname as: '$SYSTEM'"
+      if [ "$SYSTEM" = "unknown" ]; then
+        log "System not recognized from hardware"
+      else
+        log "System recognized from hardware as: '$SYSTEM'"
+      fi
+
+      unset system_id
     fi
 
-    unset hostname_sha
-  fi
+    # Automatically determine system based on hostname if not recognized before
+    if [ "$SYSTEM" = "unknown" ]; then
+      hostname_sha=$(printf "%s" "$HOSTNAME" | hash256)
 
-  export SYSTEM
-fi
+      case "$hostname_sha" in
+      "ec01672f38aff1fecda53b0abcf2cd7e3eb9077466a89173919552678fcb069c  -")
+        SYSTEM="workstation_I2M"
+        ;;
+      *)
+        case "$HOSTNAME" in
+        latios)
+          SYSTEM="laptop_Latios"
+          ;;
+        ldmpe*)
+          SYSTEM="workstation_ONERA"
+          ;;
+        olympe*)
+          SYSTEM="HPCC_Olympe"
+          ;;
+        turpan*)
+          SYSTEM="HPCC_Turpan"
+          ;;
+        topaze*)
+          SYSTEM="HPCC_Topaze"
+          ;;
+        hpc-vesta*)
+          SYSTEM="HPCC_Vesta"
+          ;;
+        *)
+          SYSTEM="unknown"
+          ;;
+        esac
+        ;;
+      esac
+
+      if [ "$SYSTEM" = "unknown" ]; then
+        log "System not recognized from hostname"
+        if system_manual=$(prompt_system) && [ -n "$system_manual" ]; then
+          SYSTEM=$system_manual
+          log "System set manually to: '$SYSTEM'"
+        else
+          log "System left as: '$SYSTEM'"
+        fi
+        unset system_manual
+      else
+        log "System recognized from hostname as: '$SYSTEM'"
+      fi
+
+      unset hostname_sha
+    fi
+
+    export SYSTEM
+  fi
+}
+
+_igloo_shell_set_system
 
 if [ -z "$SYSTEM_OPTIONS" ]; then
   # Set system options depending on the value of `SYSTEM`
@@ -162,8 +213,8 @@ if [ -z "$SYSTEM_OPTIONS" ]; then
   "laptop_Latios")
     SYSTEM_OPTIONS="${SYSTEM_OPTIONS:+$SYSTEM_OPTIONS:}laptop:nix"
     ;;
-  "workstation_ONERA")
-    SYSTEM_OPTIONS="${SYSTEM_OPTIONS:+$SYSTEM_OPTIONS:}workstation:offline"
+  "workstation_I2M")
+    SYSTEM_OPTIONS="${SYSTEM_OPTIONS:+$SYSTEM_OPTIONS:}workstation:nvidia"
     ;;
   "HPCC_Topaze")
     SYSTEM_OPTIONS="${SYSTEM_OPTIONS:+$SYSTEM_OPTIONS:}hpcc:offline:slow"
@@ -238,8 +289,21 @@ fi
 
 # -- Software configuration
 
+if [ -e "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
+  . "$HOME/.nix-profile/etc/profile.d/nix.sh"
+fi
+
 if [ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
   . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+fi
+
+if [ -f "/etc/profile.d/modules.sh" ]; then
+  . "/etc/profile.d/modules.sh"
+fi
+
+if [ -d "$HOME/softs/modulesfiles" ]; then
+  export MODULEPATH="$HOME/softs/x86-64/modulefiles:$MODULEPATH"
+  export MODULEPATH="$HOME/softs/modulesfiles:$MODULEPATH"
 fi
 
 export BASH_COMPLETION_USER_DIR="$XDG_DATA_HOME/bash-completion/"
@@ -285,7 +349,7 @@ fi
 
 # == SHELL CONFIGURATION =======================================================
 
-_setup_shell_bash() {
+_igloo_shell_setup_bash() {
   if [ -n "$PS1" ] &&
     { [ "$0" = "-bash" ] || [ "$0" = "/bin/bash" ] || [ "$0" = "bash" ]; }; then
     if [ -f "$HOME/.local/etc/profile.d/bash_completion.sh" ]; then
@@ -296,7 +360,7 @@ _setup_shell_bash() {
       log "Sourcing '/etc/profile.d/bash_completion.sh'"
       . /etc/profile.d/bash_completion.sh
     fi
-    if [ -f "${HOME}/.bashrc" ]; then
+    if [ -z "$__HOME_BASHRC_SOURCED" ] && [ -f "${HOME}/.bashrc" ]; then
       log "Sourcing '${HOME}/.bashrc'"
       . "${HOME}/.bashrc"
     fi
@@ -306,7 +370,15 @@ _setup_shell_bash() {
 # Shell setups are stored as functions so then can be loaded manually
 # if system is not automatically recognized
 
-_setup_shell_workstation_ONERA() {
+_igloo_shell_setup_workstation() {
+  export MISE_ENV=dev
+}
+
+_igloo_shell_setup_laptop() {
+  export MISE_ENV=dev
+}
+
+_igloo_shell_setup_workstation_ONERA() {
   path_prepend "$HOME/.bin"
 
   module -s purge
@@ -316,7 +388,7 @@ _setup_shell_workstation_ONERA() {
   module -s load firefox
 }
 
-_setup_shell_HPCC_Olympe() {
+_igloo_shell_setup_HPCC_Olympe() {
   module -s purge
   module -s load git/2.34.1
   module -s load cmake/3.30.3
@@ -325,7 +397,7 @@ _setup_shell_HPCC_Olympe() {
   export MISE_ENV=ssh
 }
 
-_setup_shell_HPCC_Turpan() {
+_igloo_shell_setup_HPCC_Turpan() {
   GPG_TTY="$(tty)"
   export GPG_TTY
   module -s load cmake/3.25.1
@@ -334,30 +406,35 @@ _setup_shell_HPCC_Turpan() {
   export MISE_ENV=ssh
 }
 
-_setup_shell_HPCC_Turpan_visu() {
+_igloo_shell_setup_HPCC_Turpan_visu() {
   path_prepend "$HOME/.local/binx86"
 }
 
-_setup_shell_HPCC_Topaze() {
+_igloo_shell_setup_HPCC_Topaze() {
   module -s load cmake/default
   module -s load gcc/14.2.0
   module -s load python/3.11.4
 }
 
-_setup_shell_HPCC_Vesta() {
+_igloo_shell_setup_HPCC_Vesta() {
   GPG_TTY="$(tty)"
   export GPG_TTY
 }
 
 case "$SYSTEM" in
-"workstation_ONERA") _setup_shell_workstation_ONERA ;;
-"HPCC_Olympe") _setup_shell_HPCC_Olympe ;;
-"HPCC_Turpan") _setup_shell_HPCC_Turpan ;;
-"HPCC_Topaze") _setup_shell_HPCC_Topaze ;;
-"HPCC_Vesta") _setup_shell_HPCC_Vesta ;;
+workstation*) _igloo_shell_setup_workstation ;;
+laptop*) _igloo_shell_setup_laptop ;;
 esac
 
-_setup_shell_bash
+case "$SYSTEM" in
+"workstation_ONERA") _igloo_shell_setup_workstation_ONERA ;;
+"HPCC_Olympe") _igloo_shell_setup_HPCC_Olympe ;;
+"HPCC_Turpan") _igloo_shell_setup_HPCC_Turpan ;;
+"HPCC_Topaze") _igloo_shell_setup_HPCC_Topaze ;;
+"HPCC_Vesta") _igloo_shell_setup_HPCC_Vesta ;;
+esac
+
+_igloo_shell_setup_bash
 
 # == CLEANING ==================================================================
 
@@ -365,4 +442,6 @@ export PATH # Required as `path_prepend` doesn't export
 export PATH_SYSTEM
 
 unset -f command_exists log hash256 path_prepend path_remove
+unset -f prompt_system
+unset system
 unset hash_cmd

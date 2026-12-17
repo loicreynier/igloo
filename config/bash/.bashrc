@@ -22,10 +22,14 @@ esac
 
 # == GLOBAL INIT ===================================================================================
 
-if [ -n "$__HOME_BASHRC_SOURCED" ]; then return; fi
-__HOME_BASHRC_SOURCED=1
-
 [[ $- == *i* ]] || return
+
+if [[ -z $__HOME_PROFILE_SOURCED && -e "$HOME/.profile" ]]; then
+  source "$HOME/.profile"
+fi
+
+if [[ -n $__HOME_BASHRC_SOURCED ]]; then return; fi
+__HOME_BASHRC_SOURCED=1
 
 if [[ -f "/etc/bashrc" ]]; then
   echo "Sourcing '/etc/bashrc'"
@@ -374,13 +378,17 @@ _setup_bash_zoxide_lazy() {
   z() {
     unset -f z zi
     _setup_bash_zoxide
+    __zoxide_hook_ok=1
     z "$@"
+    zoxide add -- "$PWD"
   }
 
   zi() {
     unset -f z zi
     _setup_bash_zoxide
+    __zoxide_hook_ok=1
     zi "$@"
+    zoxide add -- "$PWD"
   }
 }
 
@@ -525,9 +533,7 @@ done
 # Atuin preexec setup may be incompatible with other loaded
 # [[ ${HAS[atuin]+_} ]] && _setup_bash_atuin
 
-# Starship init actually *does not* overrides `$PROMPT_COMMAND`,
-# it copies its content to `$STARSHIP_COMMAND_PROMPT` instead
-# and uses the original to generate timing information
+# Starship should always be loaded last, except from Zoxide
 # See: https://github.com/starship/starship/blob/master/src/init/starship.bash
 [[ ${HAS[starship]+_} ]] && _setup_bash_starship
 
