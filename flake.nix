@@ -48,6 +48,7 @@
       url = "github:thiagokokada/nix-alien";
       inputs.flake-compat.follows = "";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";

@@ -47,7 +47,6 @@ in
         builtins.elem (lib.getName pkg) [
           "steam"
           "steam-unwrapped"
-          "parsec-bin"
         ];
 
       programs = {
