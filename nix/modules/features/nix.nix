@@ -6,7 +6,7 @@ let
     ];
 in
 {
-  flake.nixosModules.base =
+  flake.nixosModules.featBase =
     { pkgs, lib, ... }:
     {
       nix = {
@@ -41,6 +41,7 @@ in
         info.enable = false;
       };
 
+      # TODO: split it into the different modules
       nixpkgs.config.allowUnfreePredicate =
         pkg:
         builtins.elem (lib.getName pkg) [
@@ -61,7 +62,7 @@ in
       ++ nixPrograms pkgs;
     };
 
-  flake.homeModules.base =
+  flake.homeModules.featBase =
     { pkgs, ... }:
     {
       home.packages = nixPrograms pkgs;

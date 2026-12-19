@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.nixosModules.graphical =
+  flake.nixosModules.featDesktop =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [

@@ -1,10 +1,10 @@
 { self, ... }:
 {
-  flake.nixosModules.gnome =
+  flake.nixosModules.featDesktopGnome =
     { pkgs, ... }:
     {
       imports = [
-        self.nixosModules.graphical
+        self.nixosModules.featDesktop
       ];
 
       services = {
@@ -17,7 +17,7 @@
       # - https://discourse.nixos.org/t/howto-disable-most-gnome-default-applications-and-what-they-are
       # - https://discourse.nixos.org/t/nixos-gnome-remove-xterm-tour-and-manual
       environment.gnome.excludePackages = with pkgs; [
-        evince
+        # evince
         geary
         monitor
         # seahorse # TODO: pinentry without Seahorse
@@ -32,7 +32,7 @@
       ];
 
       environment.systemPackages = with pkgs; [
-        papers
+        # papers
         resources
         celluloid
         warp

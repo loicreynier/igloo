@@ -2,11 +2,11 @@ let
   stateVersion = "26.11";
 in
 {
-  flake.homeModules.base = {
+  flake.homeModules.featBase = {
     home = { inherit stateVersion; };
   };
 
-  flake.nixosModules.base = {
+  flake.nixosModules.featBase = {
     system = { inherit stateVersion; };
   };
 }

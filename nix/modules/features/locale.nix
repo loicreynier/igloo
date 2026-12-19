@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.base =
+  flake.nixosModules.featBase =
     { lib, ... }:
     {
       time.timeZone = lib.mkDefault "Europe/Paris";

@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.gaming =
+  flake.nixosModules.featGaming =
     {
       pkgs,
       lib,
@@ -18,6 +18,7 @@
         with pkgs;
         [
           protonplus
+          steam-run
         ]
         ++ lib.optionals config.services.desktopManager.gnome.enable [
           adwsteamgtk

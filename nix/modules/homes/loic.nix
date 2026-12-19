@@ -8,7 +8,7 @@ in
     pkgs = import inputs.nixpkgs { inherit system; };
     extraSpecialArgs = { inherit system; };
     modules = with self.homeModules; [
-      base
+      featBase
       userLoic
       {
         home.username = "${userName}";

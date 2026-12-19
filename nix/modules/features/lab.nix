@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.lab =
+  flake.nixosModules.featLab =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [

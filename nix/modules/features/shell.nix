@@ -22,7 +22,7 @@ let
     ];
 in
 {
-  flake.nixosModules.base =
+  flake.nixosModules.featBase =
     { pkgs, ... }:
     {
       environment.systemPackages = (userPkgs pkgs) ++ (adminPkgs pkgs);

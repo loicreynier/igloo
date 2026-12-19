@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.homeModules.base = {
+  flake.homeModules.featBase = {
     programs.home-manager.enable = true;
     news.display = "silent";
     manual = {
